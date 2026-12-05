@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AirHUD — Touchless Virtual OS</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="stage" id="stage">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="hud-canvas"></canvas>
+
+        <!-- Camera / Model Status Banner -->
+        <div id="status-banner" class="banner hidden" role="status" aria-live="polite">
+          <div class="banner-content">
+            <span class="banner-dot" id="banner-dot"></span>
+            <div class="banner-text">
+              <strong id="banner-title">Initializing</strong>
+              <span id="banner-message">Starting webcam and MediaPipe HandLandmarker…</span>
+            </div>
+            <button id="banner-retry" class="btn btn-sm hidden" type="button">Retry Camera</button>
+          </div>
+        </div>
+
+        <!-- Top Controls & Mode Switcher -->
+        <header class="top-bar">
+          <div class="brand-cluster">
+            <div class="brand-badge">
+              <span class="pulse-dot" id="tracking-dot"></span>
+              <span class="brand-name">AIRHUD</span>
+              <span class="mode-pill" id="mode-indicator">AIR PINCH</span>
+            </div>
+            <div class="telemetry-mini" id="tracking-status">Camera initializing…</div>
+          </div>
+
+          <div class="mode-switcher-top" role="radiogroup" aria-label="Touch Interaction Mode">
+            <button id="top-mode-pinch" class="top-mode-btn active" type="button" data-mode="air-pinch">
+              Air Pinch Touch
+            </button>
+            <button id="top-mode-depth" class="top-mode-btn" type="button" data-mode="depth-tap">
+              Depth Air Tap
+            </button>
+          </div>
+
+          <div class="top-actions">
+            <button
+              id="btn-calibrate-z"
+              class="btn btn-ghost btn-sm hidden"
+              type="button"
+              title="Hold finger comfortably in hover position and click to set virtual touch plane"
+            >
+              Calibrate Z Plane
+            </button>
+            <button id="drawer-toggle" class="btn btn-glass btn-sm" type="button" aria-expanded="false" aria-controls="ux-drawer">
+              UX Lab
+            </button>
+          </div>
+        </header>
+
+        <!-- Collapsible UX Lab Evaluation Drawer -->
+        <aside id="ux-drawer" class="ux-drawer collapsed" aria-label="UX Evaluation Lab">
+          <div class="drawer-header">
+            <div>
+              <h2>UX Evaluation Lab</h2>
+              <p class="drawer-subtitle">Virtual Touchscreen Telemetry</p>
+            </div>
+            <button id="drawer-close" class="icon-btn" type="button" aria-label="Close UX Lab">✕</button>
+          </div>
+
+          <section class="drawer-section">
+            <span class="section-label">Touch Mode</span>
+            <div class="segmented" role="radiogroup" aria-label="Touch Mode">
+              <button id="mode-pinch" class="seg-btn active" type="button" data-mode="air-pinch">
+                Air Pinch Touch
+              </button>
+              <button id="mode-depth" class="seg-btn" type="button" data-mode="depth-tap">
+                Depth Air Tap
+              </button>
+            </div>
+            <p class="mode-hint" id="mode-hint">
+              Index tip moves cursor; pinch presses controls (or drags slider) and fires on release.
+            </p>
+          </section>
+
+          <section class="drawer-section">
+            <span class="section-label">Live Session Metrics</span>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <span class="metric-value" id="metric-success">0</span>
+                <span class="metric-label">Completed Touches</span>
+              </div>
+              <div class="metric-card metric-warn">
+                <span class="metric-value" id="metric-accidental">0</span>
+                <span class="metric-label">Accidental / Missed</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value" id="metric-latency">—</span>
+                <span class="metric-label">Avg Selection (ms)</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value" id="metric-completion">—</span>
+                <span class="metric-label">Touch Accuracy</span>
+              </div>
+            </div>
+            <div class="metric-subrow">
+              <span>Aborted Touches: <strong id="metric-aborted">0</strong></span>
+              <span class="pinch-readout">
+                <span id="sensor-label">Pinch</span>: <strong id="metric-sensor">—</strong>
+                <span id="sensor-phase-pill" class="phase-pill idle">idle</span>
+              </span>
+            </div>
+            <div class="os-metrics-row">
+              <span>Scrolls: <strong id="metric-scrolls">0</strong></span>
+              <span>Swipes: <strong id="metric-swipes">0</strong></span>
+              <span>Zooms: <strong id="metric-zooms">0</strong></span>
+              <span>Tabs ×: <strong id="metric-tabcloses">0</strong></span>
+            </div>
+          </section>
+
+          <section class="drawer-section" id="pinch-tuning-section">
+            <span class="section-label">Air Pinch Tuning</span>
+            <div class="tuning-row">
+              <div class="tuning-header">
+                <label for="engage-slider">Engage Ratio</label>
+                <strong id="engage-val">0.40</strong>
+              </div>
+              <div class="tuning-controls">
+                <button id="engage-dec" class="btn btn-xs" type="button" aria-label="Decrease engage ratio">−</button>
+                <input id="engage-slider" type="range" min="0.20" max="0.65" step="0.01" value="0.40" />
+                <button id="engage-inc" class="btn btn-xs" type="button" aria-label="Increase engage ratio">+</button>
+              </div>
+            </div>
+
+            <div class="tuning-row">
+              <div class="tuning-header">
+                <label for="release-slider">Release Ratio</label>
+                <strong id="release-val">0.54</strong>
+              </div>
+              <div class="tuning-controls">
+                <button id="release-dec" class="btn btn-xs" type="button" aria-label="Decrease release ratio">−</button>
+                <input id="release-slider" type="range" min="0.28" max="0.80" step="0.01" value="0.54" />
+                <button id="release-inc" class="btn btn-xs" type="button" aria-label="Increase release ratio">+</button>
+              </div>
+            </div>
+
+            <div class="tuning-row">
+              <div class="tuning-header">
+                <label for="zweight-slider">Z-Depth Weight</label>
+                <strong id="zweight-val">0.35</strong>
+              </div>
+              <div class="tuning-controls">
+                <button id="zweight-dec" class="btn btn-xs" type="button" aria-label="Decrease Z-depth weight">−</button>
+                <input id="zweight-slider" type="range" min="0.00" max="0.70" step="0.05" value="0.35" />
+                <button id="zweight-inc" class="btn btn-xs" type="button" aria-label="Increase Z-depth weight">+</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="drawer-section hidden" id="depth-tuning-section">
+            <div class="section-header-row">
+              <span class="section-label">Virtual Touch Plane</span>
+              <button id="drawer-calibrate-z" class="btn btn-primary btn-xs" type="button">
+                Calibrate Hover
+              </button>
+            </div>
+            <div class="tuning-row">
+              <div class="tuning-header">
+                <label for="depth-slider">Push Depth Threshold</label>
+                <strong id="depth-val">0.78</strong>
+              </div>
+              <div class="tuning-controls">
+                <button id="depth-dec" class="btn btn-xs" type="button" aria-label="Decrease depth threshold">−</button>
+                <input id="depth-slider" type="range" min="0.35" max="1.50" step="0.02" value="0.78" />
+                <button id="depth-inc" class="btn btn-xs" type="button" aria-label="Increase depth threshold">+</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="drawer-section">
+            <div class="section-header-row">
+              <span class="section-label">Recent Events</span>
+              <button id="btn-flag-accidental" class="btn btn-warn btn-xs" type="button" title="Shortcut: X">
+                Flag Accidental (X)
+              </button>
+            </div>
+            <ul id="event-log" class="event-log"></ul>
+          </section>
+
+          <div class="drawer-footer">
+            <button id="btn-reset-metrics" class="btn btn-ghost btn-sm" type="button">Reset</button>
+            <div class="export-group">
+              <button id="btn-export-csv" class="btn btn-glass btn-sm" type="button">Export CSV</button>
+              <button id="btn-export-json" class="btn btn-primary btn-sm" type="button">Export JSON</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

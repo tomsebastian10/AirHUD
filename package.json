@@ -1,0 +1,20 @@
+{
+  "name": "airhud",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AirHUD — Touchless Spatial WebAR HUD prototype with MediaPipe HandLandmarker and Anti-Midas-Touch Dwell+Pinch gating",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "postinstall": "node -e \"const fs=require('fs');fs.cpSync('node_modules/@mediapipe/tasks-vision/wasm','public/wasm',{recursive:true})\""
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.22"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!--
+  AirHUD - Touchless Gesture Virtual OS
+  Author: Tom Sebastian
+  Register Number: 2117250020487
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirHUD — Touchless Gesture Virtual OS (Tom Sebastian | 2117250020487)</title>
+  <style>
+    :root {
+      --bg-top: #070d19;
+      --bg-bot: #0b162a;
+      --panel: rgba(13, 24, 44, 0.88);
+      --border: rgba(56, 189, 248, 0.28);
+      --cyan: #38bdf8;
+      --teal: #22d3ee;
+      --green: #34d399;
+      --amber: #f59e0b;
+      --text: #eef6ff;
+      --muted: #93a7c2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 10%, #102343 0%, var(--bg-top) 55%, var(--bg-bot) 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+    }
+    .pill.green {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--green);
+    }
+    .pill.amber {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      max-width: 78ch;
+    }
+    .notice {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 0.94rem;
+    }
+    .notice strong { color: var(--amber); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--teal);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    section.block {
+      margin-top: 26px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--cyan);
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #040812;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      color: #dbeafe;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 25, 44, 0.9);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .tab-panel {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge-row">
+        <span class="pill">JAVA 21 SWING + OPENGL</span>
+        <span class="pill">PYTHON MEDIAPIPE BRIDGE</span>
+        <span class="pill green">SPATIAL_VR • PALM_AR • REAL_DESKTOP</span>
+        <span class="pill amber">STATIC GITHUB PAGES SHOWCASE</span>
+      </div>
+      <h1>AirHUD — Touchless Gesture Virtual OS</h1>
+      <p class="subtitle">
+        A hybrid Fish-Tank VR spatial OS and touchless Linux desktop controller built by
+        <strong>Tom Sebastian</strong> (Register Number: <strong>2117250020487</strong>).
+      </p>
+      <div class="notice">
+        <strong>Why this github.io site is static:</strong> Full AirHUD spatial mode requires local hardware
+        and OS access — live webcam 3D hand/head tracking via MediaPipe (<code>bridge/hand_bridge.py</code>),
+        offline microphone dictation (Vosk), desktop MPRIS playback state (<code>playerctl</code> / <code>ffplay</code>),
+        and Wayland input injection (<code>ydotool</code>). This <code>github.io</code> page showcases the
+        architecture and provides setup instructions for running AirHUD locally or verifying builds with Docker.
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>SPATIAL_VR (6-DoF)</h2>
+        <p>Off-axis Fish-Tank VR projection driven by 6-DoF head tracking across PDFs (PDFBox), paginated text/code docs, images, Voice Notes, and a live Camera Bridge card.</p>
+      </div>
+      <div class="card">
+        <h2>PALM_AR Hologram</h2>
+        <p>Homography-warped holographic Command Deck projected directly onto the user's open palm with dual-hand targeting and a 5-finger Palm AR action menu inside focused documents.</p>
+      </div>
+      <div class="card">
+        <h2>MPRIS &amp; Corner Audio</h2>
+        <p>Fixed screen-space Music/Audio corner widget querying active desktop/browser players via <code>playerctl</code> while also playing local <code>.wav/.mp3/.ogg/.m4a</code> tracks via Clip or <code>ffplay</code>.</p>
+      </div>
+      <div class="card">
+        <h2>Voice Notes + Vosk STT</h2>
+        <p>Persistent local Voice Notes card controlled via TCP <code>8765</code> dictation toggles with explicit live state reporting (<code>LISTENING</code>, <code>NO VOSK MODEL</code>, or <code>MIC ERROR</code>).</p>
+      </div>
+    </div>
+
+    <section class="block">
+      <h3>Interactive Mode Architecture Preview</h3>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-mode="spatial">SPATIAL_VR</button>
+        <button class="tab-btn" data-mode="palm">PALM_AR</button>
+        <button class="tab-btn" data-mode="desktop">REAL_DESKTOP</button>
+        <button class="tab-btn" data-mode="voice">VOICE NOTES &amp; AUDIO</button>
+      </div>
+      <div class="tab-panel" id="modeDesc">
+        <strong>SPATIAL_VR:</strong> Curates renderable local media (PDFs via Apache PDFBox, text/Markdown/logs, images, persisted Voice Notes, and live Camera feed) in Spiral, 3D Stack, and Focus-Expand views. Fist-clench triggers Focus/Palm AR without false pinch collisions.
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Run Locally (Java Core + Python MediaPipe Bridge)</h3>
+      <pre># 1. Verify Java 21 compilation (-Werror) and run Swing OS
+mvn clean compile
+./run-airhud.sh
+
+# 2. Start Python MediaPipe landmark, head-pose, and optional Vosk STT bridge
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r bridge/requirements.txt
+python3 bridge/hand_bridge.py --preview [--vosk-model ~/.cache/vosk/vosk-model-small-en-us-0.15]</pre>
+    </section>
+
+    <section class="block">
+      <h3>Container Build Verification (Docker / Podman)</h3>
+      <pre>docker build -t airhud-verify .
+docker run --rm airhud-verify</pre>
+    </section>
+
+    <footer>
+      AirHUD — Touchless Gesture Virtual OS • Author: Tom Sebastian • Register No: 2117250020487
+    </footer>
+  </div>
+
+  <script>
+    const descriptions = {
+      spatial: "<strong>SPATIAL_VR:</strong> Curates renderable local media (PDFs via Apache PDFBox, text/Markdown/logs, images, persisted Voice Notes, and live Camera feed) in Spiral, 3D Stack, and Focus-Expand views with head-parallax.",
+      palm: "<strong>PALM_AR:</strong> Projects an offscreen Java 2D Command Deck onto your palm plane via Homography warping, plus a 1–5 finger quick-action menu inside focused media cards.",
+      desktop: "<strong>REAL_DESKTOP:</strong> Dispatches Wayland-compatible pointer, scroll, and zoom events through <code>ydotool</code> gated by a safety clutch (Space / P).",
+      voice: "<strong>VOICE NOTES &amp; CORNER AUDIO:</strong> Streams live 16 kHz mono Vosk STT partials/finals over TCP 8765 into <code>VoiceNotesStore</code> and reflects system/browser media via <code>playerctl</code> alongside local <code>ffplay</code>/PCM playback."
+    };
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("modeDesc").innerHTML = descriptions[btn.dataset.mode];
+      });
+    });
+  </script>
+</body>
+</html>
+
